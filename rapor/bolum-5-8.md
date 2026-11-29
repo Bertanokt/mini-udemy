@@ -55,7 +55,7 @@ Kaynak: [`docs/plan.md`](../docs/plan.md) (#82). Bu bölüm o dokümanın gerçe
 | Faz | Planlanan | Gerçekleşen (21.11.2026) |
 |---|---|---|
 | Analiz ve tasarım (Hafta 1) | 21–27.10 | Gereksinimler, use-case'ler, ER, OpenAPI ve mimari kurallar repo iskeletiyle birlikte 15–24.10'da hazırlandı; PR'larla `main`'e girişi 11–14.11 |
-| Geliştirme (Hafta 2–4) | 28.10–17.11 | Kod 11–23.11 arasında geldi (174 PR; en yoğun gün 17.11, 32 PR). Feature freeze 17.11'de uygulandı; P2 işler "İnce" kapsamla sürdü, eksik ekranlar 20–21.11'de tamamlandı |
+| Geliştirme (Hafta 2–4) | 28.10–17.11 | Kod 11–23.11 arasında geldi (175 PR; en yoğun gün 17.11, 32 PR). Feature freeze 17.11'de uygulandı; P2 işler "İnce" kapsamla sürdü, eksik ekranlar 20–21.11'de tamamlandı |
 | Test ve kararlılık (Hafta 5) | 18–24.11 | Senaryo testleri, Bölüm 6 testleri, erişim matrisi, seed verisi ve izlenebilirlik matrisi 17–19.11'de; beş senaryonun temiz kurulumda ekranda yürünmesi 21.11'de (#70); bug bash ve test raporu ⟨24.11⟩ |
 | Sunum hazırlığı | 25.11–01.12 | ⟨Word raporu, slaytlar, demo provası⟩ |
 
@@ -252,7 +252,9 @@ Frontend http://localhost:3000, backend http://localhost:8080. Veritabanı boşs
 5. Şikâyetler (`/admin/complaints`): kurs ve yorum şikâyetleri en yeni önce; her satır "İncelendi" ya da "Reddet" ile sonuçlandırılır. Kurs şikâyeti kurs inceleme ekranına bağlantı verir; gerekirse yorum moderasyonu ya da yayından kaldırma oradan yapılır (deneyin: seed'de Selin'in "Java ile Nesne Yönelimli Programlama" için açık şikâyeti var).
 6. Diğer sayfalar: kullanıcılar (rol ve pasifleştirme, `/admin/users`), kategoriler (`/admin/categories`), platform raporu (`/admin/reports`).
 
-**Ekranı henüz olmayan işlem** (25.11.2026; API ile yapılır, adımlar [`docs/demo.md`](../docs/demo.md)'de): kullanıcının şikâyet oluşturması (`POST /api/complaints`; düğmesi yok). Seed'de bir açık şikâyet hazır olduğu için yönetici ekranı yine de gösterilebilir. ⟨01.12'de ekran görüntüleri #72'den.⟩
+**Ekranı henüz olmayan işlem** (25.11.2026; API ile yapılır, adımlar [`docs/demo.md`](../docs/demo.md)'de): kullanıcının şikâyet oluşturması (`POST /api/complaints`; düğmesi yok). Seed'de bir açık şikâyet hazır olduğu için yönetici ekranı yine de gösterilebilir. Katalogdaki "Sıralama › En yüksek puan" seçeneği ekranda var ama uygulanmadı; en yeniye göre sıralar (#356, kapsam dışı; `openapi.yaml`'da not), demoda gösterilmez.
+
+Ekranların masaüstü (1280 px), mobil (360 px) ve karanlık tema görüntüleri bölüm 3.4.7'de; dosyalar [`docs/screenshots/`](../docs/screenshots/) altında (#72, PR #350).
 
 ### 7.5 Test planı ve test raporu özeti
 
