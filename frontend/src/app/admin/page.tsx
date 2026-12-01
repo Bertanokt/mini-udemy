@@ -30,7 +30,6 @@ export default function Page() {
           <Link className="touch-link" href="/admin/reports">Platform raporu</Link>
         </li>
       </ul>
-      <p>Diğer panel bölümleri yakında.</p>
     </section>
   );
 }
