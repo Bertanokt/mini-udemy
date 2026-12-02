@@ -103,7 +103,18 @@ Diğer üyelerin PR'larında da aynı yöntem kullanıldı ve PR açıklamaları
 
 ## 6. Bug bash bulguları (#68)
 
-_Bug bash yapılınca doldurulacak:_ bulunan hata, öncelik (P1/P2), issue, durum.
+Sonuç: 8 bulgu, 0 P1. Bulgular #68'e yorum olarak yazıldı; ayrı bug issue'su açılmadı.
+
+| # | Öncelik | Bulgu |
+|---|---|---|
+| 1 | P2 | Rol etiketleri İngilizce (ekran okuyucu) |
+| 2 | P2 | Ondalık ayırıcı nokta |
+| 3 | P2 | Süre gösterimi tutarsız (35 sn / 1 dk) |
+| 4 | P3 | Sekme başlığında ders adı yok |
+| 5 | P3 | Sınav şıkları ekran okuyucuda numara |
+| 6 | P3 | Yorum moderasyonu etiketi tekrar ediyor |
+| 7 | Not | PDF dersinde son ders (ADR-012, bilinçli) |
+| 8 | Not | `errors {}` (sözleşmeye uygun) |
 
 ## 7. Başarı ölçütleri (test-plan › 7)
 
@@ -114,5 +125,5 @@ _Bug bash yapılınca doldurulacak:_ bulunan hata, öncelik (P1/P2), issue, duru
 | 3. Bölüm 6 testleri mevcut ve yeşil, `@Disabled` yok | ✓ |
 | 4. Servis katmanında satır coverage ≥ %70 | ✓ %98,2 (23.11) |
 | 5. ArchUnit ihlali yok, kurallar gevşetilmemiş | ✓ (13 mimari test; bileşen diyagramı da CI'da kodla karşılaştırılıyor, `ComponentDiagramTest`) |
-| 6. Bug bash'teki P1 hataların hepsi kapalı | _bug bash sonrası_ |
+| 6. Bug bash'teki P1 hataların hepsi kapalı | ✓ P1 bulgu yok (8 bulgu: 3 P2, 3 P3, 2 not; #68) |
 | 7. Demo provasında senaryo 1–5 hatasız | 21.11'de temiz kurulumda beş senaryo ekranda yüründü (#70, Bertan); o gün eksik çıkan ekranlar aynı gün tamamlandı. ⟨Demo provası #106⟩ |
