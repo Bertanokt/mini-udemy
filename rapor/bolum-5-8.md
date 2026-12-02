@@ -56,8 +56,8 @@ Kaynak: [`docs/plan.md`](../docs/plan.md) (#82). Bu bölüm o dokümanın gerçe
 |---|---|---|
 | Analiz ve tasarım (Hafta 1) | 21–27.10 | Gereksinimler, use-case'ler, ER, OpenAPI ve mimari kurallar repo iskeletiyle birlikte 15–24.10'da hazırlandı; PR'larla `main`'e girişi 11–14.11 |
 | Geliştirme (Hafta 2–4) | 28.10–17.11 | Kod 11–23.11 arasında geldi (175 PR; en yoğun gün 17.11, 32 PR). Feature freeze 17.11'de uygulandı; P2 işler "İnce" kapsamla sürdü, eksik ekranlar 20–21.11'de tamamlandı |
-| Test ve kararlılık (Hafta 5) | 18–24.11 | Senaryo testleri, Bölüm 6 testleri, erişim matrisi, seed verisi ve izlenebilirlik matrisi 17–19.11'de; beş senaryonun temiz kurulumda ekranda yürünmesi 21.11'de (#70); bug bash ve test raporu ⟨24.11⟩ |
-| Sunum hazırlığı | 25.11–01.12 | ⟨Word raporu, slaytlar, demo provası⟩ |
+| Test ve kararlılık (Hafta 5) | 18–24.11 | Senaryo testleri, Bölüm 6 testleri, erişim matrisi, seed verisi ve izlenebilirlik matrisi 17–19.11'de; beş senaryonun temiz kurulumda ekranda yürünmesi 21.11'de (#70); bug bash (#68: 8 bulgu, 0 P1) ve test raporu (#99) |
+| Sunum hazırlığı | 25.11–01.12 | Rapor (#69) ve sunum slaytları hazırlandı. |
 
 ### 6.2 Gantt şeması
 
@@ -92,18 +92,18 @@ gantt
 
 ### 6.3 Planlanan ve gerçekleşen iş
 
-| Milestone | Issue | Kapanan (23.11) | Kapanan (16.11) |
+| Milestone | Issue | Kapanan (02.12) | Kapanan (16.11) |
 |---|---|---|---|
 | Hafta 1 | 26 | 26 | 19 |
 | Hafta 2 | 32 | 32 | 5 |
 | Hafta 3 | 33 | 33 | 4 |
 | Hafta 4 | 30 | 30 | 1 |
-| Hafta 5 | 18 | 14 | 0 |
+| Hafta 5 | 18 | 16 | 0 |
 | Sunum | 7 | 1 | 0 |
-| Milestone'suz (demo yürüyüşünde açılanlar) | 7 | 6 | – |
-| **Toplam** | **153** | **142 (%93)** | **29** |
+| Milestone'suz (demo yürüyüşünde açılanlar) | 7 | 7 | – |
+| **Toplam** | **153** | **145 (%95)** | **29** |
 
-"Not planned" kapatılan 8 issue (kapsamdan çıkarılanlar) sayılmaz. Açık işlerin listesi `docs/plan.md` › 8'de.
+"Not planned" kapatılan 9 issue (kapsamdan çıkarılanlar) sayılmaz. Açık işlerin listesi `docs/plan.md` › 8'de.
 
 ### 6.4 Görev dağılımı
 
@@ -111,13 +111,13 @@ Roller `CONTRIBUTING.md` › Roller tablosundan; her issue'nun tek rol etiketi v
 
 | Üye | Rol | Kapanan issue (atanan) | Merge edilen PR | `main`'deki commit |
 |---|---|---|---|---|
-| Bertan | Yazılım Mimarı | 43 / 43 | 63 | 70 |
-| Eray | Veri ve Entegrasyon | 40 / 41 | 40 | 40 |
-| Veronika | Kalite ve Süreç | 29 / 32 | 41 | 41 |
-| Sedat | Alan Tasarımcısı | 23 / 26 | 30 | 30 |
-| Atanmamış | – | 7 / 11 | – | – |
+| Bertan | Yazılım Mimarı | 43 / 44 | 71 | 78 |
+| Eray | Veri ve Entegrasyon | 41 / 41 | 42 | 42 |
+| Veronika | Kalite ve Süreç | 31 / 32 | 48 | 48 |
+| Sedat | Alan Tasarımcısı | 23 / 26 | 31 | 31 |
+| Atanmamış | – | 7 / 10 | – | – |
 
-**Git geçmişiyle tutarlılık.** `main` "Squash and merge" ile birleştirildiği için her PR tek commit'tir; PR ve commit sayıları bu yüzden birebir aynı. Tek fark Bertan'ın 7 commit'i: repo iskeleti ve backlog, PR kuralı konmadan önce (15–24.10) doğrudan `main`'e yazıldı. Komut: `git log --format='%an' main | sort | uniq -c`. ⟨Sayılar 01.12'de son kez alınacak.⟩
+**Git geçmişiyle tutarlılık.** `main` "Squash and merge" ile birleştirildiği için her PR tek commit'tir; PR ve commit sayıları bu yüzden birebir aynı. Tek fark Bertan'ın 7 commit'i: repo iskeleti ve backlog, PR kuralı konmadan önce (15–24.10) doğrudan `main`'e yazıldı. Komut: `git log --format='%an' main | sort | uniq -c`. Sayılar 02.12.2026'da, `main` @ `0c53a6c` üzerinde alındı.
 
 Rol dışı iş devri: `rol:alan`'daki #8 ve #9'u Sedat müsait olmadığı için Bertan yaptı; alan rolünün kalan işleri 17.11 kararıyla diğer üyelere dağıtıldı (risk R3, R10). 21.11'de demo yürüyüşünde açılan sınav ekranı işleri (#304, #58, #296) Eray'dan Bertan'a devredildi.
 
@@ -133,7 +133,7 @@ Tam tablo `docs/plan.md` › 6'da. Gerçekleşen ve sonucu belli olan riskler:
 | R5 | Testlerin yetişmemesi | Önlendi: `main`'de 1194 test, servis katmanında satır coverage'ı %98,2 (hedef %70). |
 | R6 | Review'sız merge, doküman–kod tutarsızlığı | İki kez gerçekleşti: ilk 4 PR onaysız birleşti; 21.11'de iki dalgada 19 PR hızlı kontrol beklenmeden merge edildi ve merge sonrası kontrol edildi (3'ünde doküman ve kanıt eksiği bulundu, 16'sı temizdi). İzlenebilirlik matrisi (#98) ve diyagram–kod kontrolü (#97, 9 diyagramın 9'u; bileşen diyagramı CI'da `ComponentDiagramTest` ile) yapıldı. |
 | R7 | Giriş ve parola yenileme denemelerinde sınır yok | Kabul edildi (yerel demo, kapsam dışı); bölüm 8.3'te gelecek çalışma. Parola yenilemede varlık sızmıyor (her e-postaya aynı 202), token yalnız özetiyle saklanıyor ve tek kullanımlık (#115) |
-| R8 | Demo günü ortamın çalışmaması | 21.11'de temiz kurulumda (`docker compose down -v` + `up --build`) beş senaryo ekranda yüründü (#70); eksik çıkan ekranlar aynı gün tamamlandı. İlk build ~22 dk sürdüğü için sunum günü image'lar önceden build edilecek. ⟨Demo provası (#106) sonucu⟩ |
+| R8 | Demo günü ortamın çalışmaması | 21.11'de temiz kurulumda (`docker compose down -v` + `up --build`) beş senaryo ekranda yüründü (#70); eksik çıkan ekranlar aynı gün tamamlandı. İlk build ~22 dk sürdüğü için sunum günü image'lar önceden build edilecek. |
 
 ### 6.6 Bütçe
 
@@ -189,7 +189,8 @@ Uygulanan önlemler (kodda kontrol edildi, `frontend/src`):
 - Bölgeler ve gezinme etiketli: ders listesi `nav aria-label="Bölümler ve dersler"`, önceki/sonraki ders gezinmesi, katalog araması `role="search"`.
 - Ders listesi aç/kapa düğmesi `aria-expanded` ve `aria-controls` taşır; puan yıldızları klavyeyle seçilebilir ve odak görünür (`:focus-visible`).
 - Dekoratif öğeler `aria-hidden`, anlamlı görseller (`role="img"`) metinle açıklanır.
-- Mobil uyumluluk (NFR-07, #321): 360 px'te sayfalarda yatay kaydırma yok; dar ya da dokunmatik ekranda düğme, form alanı ve tek başına duran bağlantılar ≥ 44 px (WCAG 2.5.5; cümle içi bağlantılar istisna). Önce/sonra betikle ölçüldü: iki sayfadaki taşma (205 px ve 5 px) giderildi. ⟨Bug bash'te (#68) tekrar⟩.
+- Mobil uyumluluk (NFR-07, #321): 360 px'te sayfalarda yatay kaydırma yok; dar ya da dokunmatik ekranda düğme, form alanı ve tek başına duran bağlantılar ≥ 44 px (WCAG 2.5.5; cümle içi bağlantılar istisna). Önce/sonra betikle ölçüldü: iki sayfadaki taşma (205 px ve 5 px) giderildi.
+- Bug bash'te (#68) ekran okuyucuyla ilgili iki bulgu çıktı: rol etiketleri İngilizce okunuyor (P2), sınav şıkları numara olarak okunuyor (P3).
 - Karanlık temada vurgu zeminli düğmelerin yazı rengi kontrast için ayrı değişkende (`--accent-fg`, #321).
 - Bildirim zilinin ekran okuyucu etiketi okunmamış sayısını söyler ("Bildirimler, 7 okunmamış"); panel Esc ile kapanır ve odak zile döner (#323).
 
@@ -268,7 +269,7 @@ Plan: [`docs/test-plan.md`](../docs/test-plan.md) (#92). Rapor: `docs/test-repor
 | Mimari | ArchUnit | 13 |
 | Entegrasyon | Spring Boot Test + Testcontainers (gerçek PostgreSQL 17, gerçek HTTP) | 184 |
 | **Toplam** | | **1194**, hepsi CI'da yeşil |
-| Manuel | Tarayıcı, kontrol listesi (bug bash #68) | ⟨sonuç⟩ |
+| Manuel | Tarayıcı, kontrol listesi (bug bash #68) | 8 bulgu, 0 P1 |
 
 **Kapsam.**
 
@@ -280,7 +281,7 @@ Plan: [`docs/test-plan.md`](../docs/test-plan.md) (#92). Rapor: `docs/test-repor
 
 **Kırmızı kontrol bulguları.** Kod bilerek bozulduğunda yeşil kalan 4 test açığı bulundu ve kapatıldı: platform raporunda tamamlanma sayısı (#145), sınav puanlamada strateji seçimi (#56), ilerlemede %0 ve %100 sınırları (#44), bildirim dinleyicisinin commit sonrası çalışması (#137). Senaryo 4 testi (#138) sertifika görüntüleme, girişsiz doğrulama ve bildirimlerle uçtan uca genişletildi; iki bozma (bildirim olayı yok, doğrulama `valid=false`) testi kırmızıya düşürdü.
 
-**Bug bash.** ⟨#68 sonuçları: bulunan hata sayısı, P1'lerin durumu.⟩
+**Bug bash (#68).** 8 bulgu, 0 P1: 3 P2, 3 P3 ve bilinçli davranış olduğu görülen 2 not. Liste test raporu § 6'da.
 
 ### 7.6 Bakım planı
 
@@ -301,14 +302,14 @@ Plan: [`docs/test-plan.md`](../docs/test-plan.md) (#92). Rapor: `docs/test-repor
 
 ### 8.1 Hedeflere ulaşma
 
-| Hedef | Durum (21.11.2026) |
+| Hedef | Durum (02.12.2026) |
 |---|---|
-| Üç rollü (kursiyer, eğitmen, yönetici) çevrim içi eğitim platformu | Backend'in 10 modülü çalışıyor; 44 FR'nin 43'ünün otomatik testi var. Frontend'de 30 sayfa; P2 işler (parola yenileme, profil, yorum moderasyonu, şikâyet, platform raporu) "İnce" kapsamla yapıldı. ⟨01.12 durumu⟩ |
+| Üç rollü (kursiyer, eğitmen, yönetici) çevrim içi eğitim platformu | Backend'in 10 modülü çalışıyor; 44 FR'nin 43'ünün otomatik testi var. Frontend'de 30 sayfa; P2 işler (parola yenileme, profil, yorum moderasyonu, şikâyet, platform raporu) "İnce" kapsamla yapıldı. |
 | Beş demo senaryosu (kurs yayımlama, kayıt ve öğrenme, kaldığı yerden devam, sınav ve sertifika, eğitmen analitiği) | Beşi de uçtan uca testli ve 21.11'de temiz kurulumda ekranda yüründü (#70). Bildirimler artık zille ekranda (#136). Ekranı olmayan yalnız kullanıcının şikâyet oluşturması; API ile gösteriliyor (7.4). |
 | Tasarım desenleri: State, Strategy, Factory Method, Observer, DTO + Mapper | Beşi de kodda; sınıf diyagramlarında (#51) ve SOLID dokümanında (#95) gösterildi. |
 | Modüler monolit, modül sınırları | 10 modül; sınırlar ArchUnit testleriyle CI'da denetleniyor, ihlal yok. |
-| Test hedefleri (test planı › 7) | Servis coverage'ı %98,2 (hedef %70); Bölüm 6 testleri ve erişim matrisi yeşil. ⟨Bug bash ve demo provası sonucu⟩ |
-| Tek komutla kurulum (NFR-16) | `docker compose up --build`; seed verisi otomatik. Temiz kurulumda denendi (21.11, #70); ilk build ~22 dk, önbellekle 18 sn. ⟨Demo provası, #106⟩ |
+| Test hedefleri (test planı › 7) | Servis coverage'ı %98,2 (hedef %70); Bölüm 6 testleri ve erişim matrisi yeşil. Bug bash: 8 bulgu, 0 P1 (#68). |
+| Tek komutla kurulum (NFR-16) | `docker compose up --build`; seed verisi otomatik. Temiz kurulumda denendi (21.11, #70); ilk build ~22 dk, önbellekle 18 sn. |
 
 ### 8.2 Kısıtlar
 
@@ -329,8 +330,6 @@ Plan: [`docs/test-plan.md`](../docs/test-plan.md) (#92). Rapor: `docs/test-repor
 - Kullanıcı ekranında "Şikâyet et" düğmesi (şikâyet şimdilik API ile oluşturuluyor).
 
 ### 8.4 Tartışma
-
-⟨Taslak (Veronika, 23.11); ekip sunumdan önce kendi gözlemlerini ekleyecek.⟩
 
 **Geç başlangıç ve sıkı kurallar.** Kod PR'ları 11.11'de başladı; dört haftalık iş yaklaşık on güne sığdı. Bu baskıda her PR'da kanıt tablosu, "Ne / Neden" ve hızlı kontrol istemek ilk bakışta yavaşlatıcı görünüyordu. Ama kurallar hataları merge'den önce yakaladı: ilk PR'larda API sözleşmesi ile ER arasındaki alan uzunluğu farkı, sonra yayımlanmamış kursun yorumunun şikâyet edilebilmesi (#292 → #294) ve rapor bölümleri arasındaki sayı farkları. Bunlar demo günü ya da raporda ortaya çıksaydı düzeltmek daha pahalı olurdu.
 

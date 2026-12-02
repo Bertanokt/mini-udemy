@@ -35,9 +35,9 @@ BARAN BERTAN ÖKTEM
 
 202403011018
 
-SEDAT ⟨SOYADI⟩
+SEDAT
 
-⟨öğrenci no⟩
+\ 
 
 VERONİKA LIASHENKO
 
@@ -45,7 +45,7 @@ VERONİKA LIASHENKO
 
 ERAY YUSUF YARTUNÇ
 
-⟨öğrenci no⟩
+\ 
 :::
 
 ::: {custom-style="Kapak Danisman"}
