@@ -26,7 +26,7 @@ Mimari: modüler monolit (10 modül, sınırlar ArchUnit testleriyle CI'da); Sta
 
 ### Ekran görüntüleri
 
-Seed verisiyle, 25.11.2026'da çekildi. Bütün ekranlar (masaüstü 1280 px, mobil 360 px, açık tema; bazılarının koyu teması): [`docs/screenshots/`](docs/screenshots/); ekran listesi rapor › 3.4.7 ([`rapor/bolum-1-3.md`](rapor/bolum-1-3.md)).
+Seed verisiyle, 25.11.2026'da çekildi; yönetici paneli ve bildirim zilinin mobil görüntüsü 03.12.2026'da yeniden çekildi. Bütün ekranlar (masaüstü 1280 px, mobil 360 px, açık tema; bazılarının koyu teması): [`docs/screenshots/`](docs/screenshots/); ekran listesi rapor › 3.4.7 ([`rapor/bolum-1-3.md`](rapor/bolum-1-3.md)).
 
 | | |
 |---|---|

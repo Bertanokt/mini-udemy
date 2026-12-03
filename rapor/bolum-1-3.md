@@ -263,7 +263,7 @@ Veritabanı şeması yalnız Flyway migration'larıyla değişir (ADR-003). ER d
 
 #### 3.4.7 Kullanıcı arayüzü
 
-UI taslakları (#88) kapsam dışı bırakıldı; bu bölümde wireframe yerine **gerçek ekran görüntüleri** kullanılır. Görüntüler kod dondurmasından sonra (25.11.2026, `main`) seed verisiyle çekildi: her ekran masaüstünde (1280 px) ve mobilde (360 px), açık temada; altı ekranın karanlık tema örneği de var (koyu). Dosyalar [`docs/screenshots/`](../docs/screenshots/) altında; sayfa uzunsa görüntü masaüstünde 2400, mobilde 3200 piksel yükseklikte kesilir.
+UI taslakları (#88) kapsam dışı bırakıldı; bu bölümde wireframe yerine **gerçek ekran görüntüleri** kullanılır. Görüntüler kod dondurmasından sonra (25.11.2026, `main`) seed verisiyle çekildi; yönetici paneli ("yakında" satırı kaldırıldı, #360) ve bildirim zilinin mobil görüntüsü (açık panel) 03.12.2026'da aynı ayarlarla yeniden çekildi: her ekran masaüstünde (1280 px) ve mobilde (360 px), açık temada; altı ekranın karanlık tema örneği de var (koyu). Dosyalar [`docs/screenshots/`](../docs/screenshots/) altında; sayfa uzunsa görüntü masaüstünde 2400, mobilde 3200 piksel yükseklikte kesilir.
 
 | Rol | Ekran | Adres | Görüntü |
 |---|---|---|---|
