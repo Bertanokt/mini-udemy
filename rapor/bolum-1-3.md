@@ -49,7 +49,7 @@ Kullanıcılar üç role ayrılır: **kursiyer**, **eğitmen** ve **yönetici**;
 | H4 | Sistem tek komutla kurulur ve mobil ekranda kullanılabilir. | NFR-07, NFR-16, NFR-17 |
 | H5 | Her değişiklik otomatik testlerle doğrulanır ve gereksinimden teste izlenebilir. | NFR-14; test planı (7.5) |
 
-**Başarı kriterleri.** Ölçütler test planındaki başarı ölçütleriyle ([`docs/test-plan.md`](../docs/test-plan.md) › 7) alınmıştır; 7. ölçüt (demo provasında senaryo 1–5) sunumdan önce ölçülmediği için tabloda yer almaz. Gerçekleşen değerler test raporundan ([`docs/test-report.md`](../docs/test-report.md) › 7, #99) alınır. Aşağıdaki değerler raporun 23.11 sürümündendir (PR #345; `main` @ `21a94c9`, 1194 test); coverage aynı CI çalışmasının JaCoCo ölçümüdür.
+**Başarı kriterleri.** Ölçütler test planındaki başarı ölçütleriyle ([`docs/test-plan.md`](../docs/test-plan.md) › 7) birebir aynıdır; gerçekleşen değerler test raporundan ([`docs/test-report.md`](../docs/test-report.md) › 7, #99) alınır. Aşağıdaki değerler raporun 23.11 sürümündendir (PR #345; `main` @ `21a94c9`, 1194 test); coverage aynı CI çalışmasının JaCoCo ölçümüdür.
 
 | # | Kriter | Ölçüt (hedef) | Hedef | Kanıt | Gerçekleşen |
 |---|---|---|---|---|---|
@@ -59,6 +59,7 @@ Kullanıcılar üç role ayrılır: **kursiyer**, **eğitmen** ve **yönetici**;
 | 4 | Servis katmanı coverage'ı | `com.miniudemy.*.service` satır coverage'ı ≥ %70 (JaCoCo) | H5 | Test raporu § 2 (#89) | ✓ %98,2 satır, %93,3 dal (23.11) |
 | 5 | Mimari kurallar | ArchUnit kurallarında ihlal yok; kurallar gevşetilmemiş | H3 | Test raporu § 1 (mimari testler) | ✓ 13 mimari test, 0 ihlal; bileşen diyagramı da CI'da kodla karşılaştırılıyor (`ComponentDiagramTest`) |
 | 6 | Bug bash | Bug bash'te açılan P1 hataların hepsi demo öncesi kapalı | H1 | Test raporu § 6 (#68) | ✓ 8 bulgu, 0 P1 (#68) |
+| 7 | Demo provası | Senaryo 1–5 provada hatasız tamamlanıyor | H1, H4 | Demo provası (#106), [`docs/demo.md`](../docs/demo.md) | ✓ Beş senaryo sorunsuz çalıştı (#106) |
 
 ### 1.4 Tanımlar, kısaltmalar
 
