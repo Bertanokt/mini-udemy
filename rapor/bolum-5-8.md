@@ -52,12 +52,12 @@ Kaynak: [`docs/plan.md`](../docs/plan.md) (#82). Bu bölüm o dokümanın gerçe
 
 ### 6.1 Takvim ve fazlar
 
-| Faz | Planlanan | Gerçekleşen (21.11.2026) |
+| Faz | Planlanan | Gerçekleşen (02.12.2026) |
 |---|---|---|
 | Analiz ve tasarım (Hafta 1) | 21–27.10 | Gereksinimler, use-case'ler, ER, OpenAPI ve mimari kurallar repo iskeletiyle birlikte 15–24.10'da hazırlandı; PR'larla `main`'e girişi 11–14.11 |
 | Geliştirme (Hafta 2–4) | 28.10–17.11 | Kod 11–23.11 arasında geldi (175 PR; en yoğun gün 17.11, 32 PR). Feature freeze 17.11'de uygulandı; P2 işler "İnce" kapsamla sürdü, eksik ekranlar 20–21.11'de tamamlandı |
-| Test ve kararlılık (Hafta 5) | 18–24.11 | Senaryo testleri, Bölüm 6 testleri, erişim matrisi, seed verisi ve izlenebilirlik matrisi 17–19.11'de; beş senaryonun temiz kurulumda ekranda yürünmesi 21.11'de (#70); bug bash (#68: 8 bulgu, 0 P1) ve test raporu (#99) |
-| Sunum hazırlığı | 25.11–01.12 | Rapor (#69) ve sunum slaytları hazırlandı. |
+| Test ve kararlılık (Hafta 5) | 18–24.11 | Senaryo testleri, Bölüm 6 testleri, erişim matrisi, seed verisi ve izlenebilirlik matrisi 17–19.11'de; beş senaryonun temiz kurulumda ekranda yürünmesi 21.11'de (#70); test raporu (#99) |
+| Sunum hazırlığı | 25.11–01.12 | Bug bash (#68): 8 bulgu, 0 P1; sonuçlar 02.12'de #68'e yazıldı. Rapor (#69) ve sunum slaytları hazırlandı; demo provasında beş senaryo sorunsuz çalıştı (#106). Sunum 02.12.2026'da yapıldı. |
 
 ### 6.2 Gantt şeması
 
@@ -92,16 +92,16 @@ gantt
 
 ### 6.3 Planlanan ve gerçekleşen iş
 
-| Milestone | Issue | Kapanan (02.12) | Kapanan (16.11) |
+| Milestone | Issue | Kapanan (03.12) | Kapanan (16.11) |
 |---|---|---|---|
 | Hafta 1 | 26 | 26 | 19 |
 | Hafta 2 | 32 | 32 | 5 |
 | Hafta 3 | 33 | 33 | 4 |
 | Hafta 4 | 30 | 30 | 1 |
 | Hafta 5 | 18 | 16 | 0 |
-| Sunum | 7 | 1 | 0 |
+| Sunum | 7 | 2 | 0 |
 | Milestone'suz (demo yürüyüşünde açılanlar) | 7 | 7 | – |
-| **Toplam** | **153** | **145 (%95)** | **29** |
+| **Toplam** | **153** | **146 (%95)** | **29** |
 
 "Not planned" kapatılan 9 issue (kapsamdan çıkarılanlar) sayılmaz. Açık işlerin listesi `docs/plan.md` › 8'de.
 
@@ -111,13 +111,13 @@ Roller `CONTRIBUTING.md` › Roller tablosundan; her issue'nun tek rol etiketi v
 
 | Üye | Rol | Kapanan issue (atanan) | Merge edilen PR | `main`'deki commit |
 |---|---|---|---|---|
-| Bertan | Yazılım Mimarı | 43 / 44 | 71 | 78 |
+| Bertan | Yazılım Mimarı | 43 / 44 | 72 | 79 |
 | Eray | Veri ve Entegrasyon | 41 / 41 | 42 | 42 |
 | Veronika | Kalite ve Süreç | 31 / 32 | 48 | 48 |
-| Sedat | Alan Tasarımcısı | 23 / 26 | 31 | 31 |
+| Sedat | Alan Tasarımcısı | 24 / 26 | 31 | 31 |
 | Atanmamış | – | 7 / 10 | – | – |
 
-**Git geçmişiyle tutarlılık.** `main` "Squash and merge" ile birleştirildiği için her PR tek commit'tir; PR ve commit sayıları bu yüzden birebir aynı. Tek fark Bertan'ın 7 commit'i: repo iskeleti ve backlog, PR kuralı konmadan önce (15–24.10) doğrudan `main`'e yazıldı. Komut: `git log --format='%an' main | sort | uniq -c`. Sayılar 02.12.2026'da, `main` @ `0c53a6c` üzerinde alındı.
+**Git geçmişiyle tutarlılık.** `main` "Squash and merge" ile birleştirildiği için her PR tek commit'tir; PR ve commit sayıları bu yüzden birebir aynı. Tek fark Bertan'ın 7 commit'i: repo iskeleti ve backlog, PR kuralı konmadan önce (15–24.10) doğrudan `main`'e yazıldı. Komut: `git log --format='%an' main | sort | uniq -c`. Sayılar 03.12.2026'da, `main` @ `cee4d7c` üzerinde alındı.
 
 Rol dışı iş devri: `rol:alan`'daki #8 ve #9'u Sedat müsait olmadığı için Bertan yaptı; alan rolünün kalan işleri 17.11 kararıyla diğer üyelere dağıtıldı (risk R3, R10). 21.11'de demo yürüyüşünde açılan sınav ekranı işleri (#304, #58, #296) Eray'dan Bertan'a devredildi.
 
@@ -129,11 +129,11 @@ Tam tablo `docs/plan.md` › 6'da. Gerçekleşen ve sonucu belli olan riskler:
 |---|---|---|
 | R1 | Takvim kayması | **Gerçekleşti.** İlk PR 11.11'de. 17.11'de feature freeze kararı: §3'te adı geçen hiçbir iş kesilmedi, P2'ler "İnce" kapsama alındı, 3 iş kesildi (#73, #88, #185). |
 | R2 | Kritik yol bağımlılığı (auth zinciri) | Giderildi: auth zinciri 13–17.11'de kapandı. |
-| R3, R10 | Üyenin müsait olmaması, alan rolünde iş yükü | Gerçekleşti; işler devredildi. Sedat 15.11'de döndü ve toplam 23 issue kapattı. |
+| R3, R10 | Üyenin müsait olmaması, alan rolünde iş yükü | Gerçekleşti; işler devredildi. Sedat 15.11'de döndü; kendisine atanan 26 issue'dan 24'ü kapandı (6.4). |
 | R5 | Testlerin yetişmemesi | Önlendi: `main`'de 1194 test, servis katmanında satır coverage'ı %98,2 (hedef %70). |
 | R6 | Review'sız merge, doküman–kod tutarsızlığı | İki kez gerçekleşti: ilk 4 PR onaysız birleşti; 21.11'de iki dalgada 19 PR hızlı kontrol beklenmeden merge edildi ve merge sonrası kontrol edildi (3'ünde doküman ve kanıt eksiği bulundu, 16'sı temizdi). İzlenebilirlik matrisi (#98) ve diyagram–kod kontrolü (#97, 9 diyagramın 9'u; bileşen diyagramı CI'da `ComponentDiagramTest` ile) yapıldı. |
 | R7 | Giriş ve parola yenileme denemelerinde sınır yok | Kabul edildi (yerel demo, kapsam dışı); bölüm 8.3'te gelecek çalışma. Parola yenilemede varlık sızmıyor (her e-postaya aynı 202), token yalnız özetiyle saklanıyor ve tek kullanımlık (#115) |
-| R8 | Demo günü ortamın çalışmaması | 21.11'de temiz kurulumda (`docker compose down -v` + `up --build`) beş senaryo ekranda yüründü (#70); eksik çıkan ekranlar aynı gün tamamlandı. İlk build ~22 dk sürdüğü için sunum günü image'lar önceden build edilecek. |
+| R8 | Demo günü ortamın çalışmaması | 21.11'de temiz kurulumda (`docker compose down -v` + `up --build`) beş senaryo ekranda yüründü (#70); eksik çıkan ekranlar aynı gün tamamlandı. İlk build ~22 dk sürdüğü için image'ların sunumdan önce build edilmesi planlandı. Demo provasında (#106) beş senaryo sorunsuz çalıştı. |
 
 ### 6.6 Bütçe
 
@@ -217,45 +217,34 @@ Frontend http://localhost:3000, backend http://localhost:8080. Veritabanı boşs
 | `elif.sahin@miniudemy.dev` | Kursiyer | Python %50; giriş sınavından kaldı |
 | `deniz.arslan@miniudemy.dev` | Kursiyer | Python'a kayıtlı, hiç başlamadı |
 
+Ekranlar Ek A'da (Şekil A.1–A.16); aşağıda yalnız ekranda görünmeyen kurallar ve deneme önerileri var.
+
 **Kursiyer olarak**
 
-1. Ana sayfada (`/`) kursları arayın; kategori, seviye ve en az puana göre süzün (deneyin: "4 ve üzeri" → 5 kurs). Yalnız yayımlanmış kurslar görünür.
-2. Bir kursa tıklayın: açıklama, kazanımlar, bölüm/ders listesi, toplam süre ve değerlendirmeler görünür.
-3. Giriş yapmadıysanız "Kayıt ol" sizi giriş sayfasına götürür; yeni hesap için `/register`. Giriş yaptıysanız "Kursa kayıt ol"; düğme "Derse başla"ya döner.
-4. "Kurslarım"da (`/my-courses`) her kursta "Son ders: … · %… tamamlandı" yazar; "Kaldığın yerden devam et" son açtığınız derse götürür (deneyin: `can.demir@…` → "Fonksiyon Tanımlama"). Aynı düğme kurs sayfasında da var.
-5. Ders sayfasında (`/learn/...`) PDF okunur, video oynatılır ve ileri sarılır; "Önceki / Sonraki" ile dersler arasında gezilir. Dersi bitirince "Tamamlandı olarak işaretle": sol listede ders tiklenir, bölüm ve kurs ilerleme çubukları güncellenir. Kayıtsız bir hesap aynı adreste "Bu derse erişmek için kursa kaydolun." uyarısını görür.
-6. Sınavlar ders listesinde bölümün altında ("📝 … · Zorunlu"). Cevapları gönderin: puan, yüzde, geçti/kaldı ve soru bazında sonuç. Kalınca "Tekrar dene", geçince "Kursa dön"; önceki denemeler "Deneme geçmişim"de (deneyin: `elif.sahin@…`).
-7. Zorunlu dersler ve sınavlar bitince sertifika kendiliğinden oluşur: "Kurslarım" → "Sertifikalarım" (`/certificates`) → sertifika → "Yazdır". Sertifikada doğrulama kodu ve "resmî akreditasyon değildir" ibaresi var (deneyin: `ayse.yilmaz@…`).
-8. Sertifikayı gören herkes giriş yapmadan doğrulayabilir: `/verify/K7Q2-M9XA-4T` → "✓ Geçerli sertifika" (ad, kurs, tarih).
-9. Kurs sayfasında 1–5 puan ve yorum verin (kurs başına bir kez).
-10. Üst menüdeki zilde okunmamış bildirim sayısı görünür (kayıt, sınav sonucu, sertifika); zile tıklayınca liste açılır, bildirime tıklamak onu okundu yapar ve ilgili sayfaya götürür; "Hepsini okundu işaretle" de var.
+1. Katalogda (`/`, Şekil A.1) kategori, seviye ve en az puana göre süzün (deneyin: "4 ve üzeri" → 5 kurs); yalnız yayımlanmış kurslar görünür. Kurs sayfasında (Şekil A.2) giriş yapmadıysanız "Kayıt ol" giriş sayfasına götürür (yeni hesap: `/register`, Şekil A.3); giriş yaptıysanız "Kursa kayıt ol", düğme "Derse başla"ya döner.
+2. "Kurslarım"da (Şekil A.6) "Kaldığın yerden devam et" son açılan derse götürür (deneyin: `can.demir@…` → "Fonksiyon Tanımlama").
+3. Ders sayfasında (Şekil A.7) "Tamamlandı olarak işaretle" ilerleme çubuklarını günceller. Kayıtsız hesap aynı adreste "Bu derse erişmek için kursa kaydolun." uyarısını görür.
+4. Sınavlar (Şekil A.8, A.9) ders listesinde bölümün altındadır. Kalınca "Tekrar dene", geçince "Kursa dön"; önceki denemeler "Deneme geçmişim"de (deneyin: `elif.sahin@…`).
+5. Zorunlu dersler ve sınavlar bitince sertifika kendiliğinden oluşur (Şekil A.10): "Kurslarım" → "Sertifikalarım" → "Yazdır" (deneyin: `ayse.yilmaz@…`). Herkes giriş yapmadan doğrulayabilir: `/verify/K7Q2-M9XA-4T` (Şekil A.4).
+6. Kurs sayfasında 1–5 puan ve yorum verilir (kurs başına bir kez). Üst menüdeki zil (Şekil A.5) okunmamış bildirimleri gösterir; bildirime tıklamak onu okundu yapar ve ilgili sayfaya götürür.
 
 **Eğitmen olarak** (`mehmet.kaya@…`)
 
-1. Eğitmen panelinde (`/instructor`) kurslarınız durumlarıyla görünür; reddedilen ya da yayından kaldırılan kursta gerekçe yazar.
-2. "Yeni kurs" (`/instructor/courses/new`): başlık, açıklama, kategori, seviye, öğrenme hedefleri (eklenir, silinir, sırası değiştirilir) ve kapak (jpg/png/webp, en fazla 2 MB; seçince önizlenir) → "Kursu oluştur". Kurs Taslak olarak oluşur. Taslak ya da yayından kaldırılmış kursun bilgileri "Düzenle" ile değiştirilir; incelemedeki ve yayındaki kursta form salt okunurdur.
-3. "Bölüm ve dersler" (`/instructor/courses/{id}/sections`): bölüm ve ders ekle, düzenle, sil, ↑/↓ ile sırala; derse içerik yükle (video mp4/webm ≤ 200 MB, PDF ve doküman ≤ 20 MB; ilerleme çubuğuyla) ve "Önizle". Yanlış tür 415, büyük dosya 413 mesajı dersin altında.
-4. Taslak kursu "Onaya gönder"; yayındaki kursu gerekçeyle "Yayından kaldır".
-5. Soru bankası (`/instructor/courses/{id}/questions`) ve bölüm sınavları (`/instructor/courses/{id}/quizzes`).
-6. Analitik (`/instructor/courses/{id}/analytics`): kayıt sayısı, ortalama ilerleme, tamamlanma oranı, sınav başarısı, puan dağılımı ve kursiyer listesi.
+1. Eğitmen panelinde (Şekil A.11) reddedilen ya da yayından kaldırılan kursta gerekçe yazar. "Yeni kurs" Taslak oluşturur; kapak jpg/png/webp, en fazla 2 MB. İncelemedeki ve yayındaki kursun formu salt okunurdur.
+2. "Bölüm ve dersler"de (Şekil A.12) içerik sınırları: video mp4/webm ≤ 200 MB, PDF ve doküman ≤ 20 MB; yanlış tür 415, büyük dosya 413 mesajıyla dersin altında görünür.
+3. Taslak kurs "Onaya gönder"le incelemeye, yayındaki kurs gerekçeyle "Yayından kaldır"la kaldırılır. Soru bankası `/instructor/courses/{id}/questions`, bölüm sınavları `…/quizzes`; analitik Şekil A.13'de.
 
 **Her hesap için**
 
-- Başlıktaki ada tıklayınca "Profilim" (`/profile`): ad soyad ve kısa biyografi değiştirilir; e-posta ve hesap türü yalnız gösterilir.
-- Girişte "Parolamı unuttum" (`/forgot-password`): e-posta girilir, kayıtlı olsun olmasın aynı mesaj gösterilir. E-posta gönderilmez; yerel kurulumda bağlantı backend loguna yazılır (`docker compose logs backend | grep "Parola yenileme bağlantısı"`). Bağlantı (`/reset-password?token=…`) 30 dakika geçerli ve tek kullanımlıktır.
+- "Profilim"de (`/profile`) ad soyad ve kısa biyografi değişir. "Parolamı unuttum"da kayıtlı olsun olmasın aynı mesaj gösterilir; e-posta gönderilmez, yerel kurulumda bağlantı backend loguna yazılır (`docker compose logs backend | grep "Parola yenileme bağlantısı"`), 30 dakika geçerli ve tek kullanımlıktır.
 
 **Yönetici olarak** (`admin@…`)
 
-1. Yönetici paneli (`/admin`) → "Kurs onayı" (`/admin/courses`): liste varsayılan olarak İncelemede bekleyen kursları gösterir (deneyin: "SQL ve Veritabanları"); durum filtresiyle diğerleri.
-2. "İncele" (`/admin/courses/{id}`): açıklama, hedefler, bölüm/ders listesi; içeriği olan derste "İçeriği aç" dersi yeni sekmede açar, içeriği olmayan ders "İçerik yok" diye işaretlidir.
-3. İncelemedeki kursu "Onayla" ya da gerekçeyle (5–1000 karakter) "Reddet"; yayındaki kursu gerekçeyle "Yayından kaldır". Liste ve durum hemen güncellenir, eğitmene bildirim yazılır.
-4. Yorum moderasyonu (`/admin/reviews`): durum ve kursa göre süzülen yorum listesi; uygunsuz yorum gerekçeyle "Gizle", sonra "Geri aç". Gizli yorum kurs sayfasında görünmez ve ortalamaya katılmaz (deneyin: Ayşe'nin Python yorumu gizlenince ortalama 4,3 → 4,0).
-5. Şikâyetler (`/admin/complaints`): kurs ve yorum şikâyetleri en yeni önce; her satır "İncelendi" ya da "Reddet" ile sonuçlandırılır. Kurs şikâyeti kurs inceleme ekranına bağlantı verir; gerekirse yorum moderasyonu ya da yayından kaldırma oradan yapılır (deneyin: seed'de Selin'in "Java ile Nesne Yönelimli Programlama" için açık şikâyeti var).
-6. Diğer sayfalar: kullanıcılar (rol ve pasifleştirme, `/admin/users`), kategoriler (`/admin/categories`), platform raporu (`/admin/reports`).
+1. Yönetici panelinden (Şekil A.14) "Kurs onayı": liste varsayılan olarak incelemedeki kursları gösterir (deneyin: "SQL ve Veritabanları"). İnceleme ekranında (Şekil A.15) içeriği olan derste "İçeriği aç" dersi yeni sekmede açar.
+2. Kurs "Onayla" ya da gerekçeyle (5–1000 karakter) "Reddet"; yayındaki kurs gerekçeyle "Yayından kaldır". Eğitmene bildirim yazılır.
+3. Yorum moderasyonunda gizlenen yorum kurs sayfasında görünmez ve ortalamaya katılmaz (deneyin: Ayşe'nin Python yorumu gizlenince ortalama 4,3 → 4,0). Şikâyetler "İncelendi" ya da "Reddet" ile sonuçlandırılır (seed'de Selin'in açık şikâyeti var). Kullanıcılar, kategoriler ve platform raporu (Şekil A.16) aynı menüde.
 
 **Ekranı henüz olmayan işlem** (25.11.2026; API ile yapılır, adımlar [`docs/demo.md`](../docs/demo.md)'de): kullanıcının şikâyet oluşturması (`POST /api/complaints`; düğmesi yok). Seed'de bir açık şikâyet hazır olduğu için yönetici ekranı yine de gösterilebilir. Katalogdaki "Sıralama › En yüksek puan" seçeneği ekranda var ama uygulanmadı; en yeniye göre sıralar (#356, kapsam dışı; `openapi.yaml`'da not), demoda gösterilmez.
-
-Ekranların masaüstü (1280 px), mobil (360 px) ve karanlık tema görüntüleri bölüm 3.4.7'de; dosyalar [`docs/screenshots/`](../docs/screenshots/) altında (#72, PR #350).
 
 ### 7.5 Test planı ve test raporu özeti
 
@@ -305,10 +294,10 @@ Plan: [`docs/test-plan.md`](../docs/test-plan.md) (#92). Rapor: `docs/test-repor
 | Hedef | Durum (02.12.2026) |
 |---|---|
 | Üç rollü (kursiyer, eğitmen, yönetici) çevrim içi eğitim platformu | Backend'in 10 modülü çalışıyor; 44 FR'nin 43'ünün otomatik testi var. Frontend'de 30 sayfa; P2 işler (parola yenileme, profil, yorum moderasyonu, şikâyet, platform raporu) "İnce" kapsamla yapıldı. |
-| Beş demo senaryosu (kurs yayımlama, kayıt ve öğrenme, kaldığı yerden devam, sınav ve sertifika, eğitmen analitiği) | Beşi de uçtan uca testli ve 21.11'de temiz kurulumda ekranda yüründü (#70). Bildirimler artık zille ekranda (#136). Ekranı olmayan yalnız kullanıcının şikâyet oluşturması; API ile gösteriliyor (7.4). |
+| Beş demo senaryosu (kurs yayımlama, kayıt ve öğrenme, kaldığı yerden devam, sınav ve sertifika, eğitmen analitiği) | Beşi de uçtan uca testli ve 21.11'de temiz kurulumda ekranda yüründü (#70); demo provasında beşi de sorunsuz çalıştı (#106). Bildirimler artık zille ekranda (#136). Ekranı olmayan yalnız kullanıcının şikâyet oluşturması; API ile gösteriliyor (7.4). |
 | Tasarım desenleri: State, Strategy, Factory Method, Observer, DTO + Mapper | Beşi de kodda; sınıf diyagramlarında (#51) ve SOLID dokümanında (#95) gösterildi. |
 | Modüler monolit, modül sınırları | 10 modül; sınırlar ArchUnit testleriyle CI'da denetleniyor, ihlal yok. |
-| Test hedefleri (test planı › 7) | Servis coverage'ı %98,2 (hedef %70); Bölüm 6 testleri ve erişim matrisi yeşil. Bug bash: 8 bulgu, 0 P1 (#68). |
+| Test hedefleri (test planı › 7) | Servis coverage'ı %98,2 (hedef %70); Bölüm 6 testleri ve erişim matrisi yeşil. Bug bash: 8 bulgu, 0 P1 (#68). Demo provası: beş senaryo sorunsuz (#106). |
 | Tek komutla kurulum (NFR-16) | `docker compose up --build`; seed verisi otomatik. Temiz kurulumda denendi (21.11, #70); ilk build ~22 dk, önbellekle 18 sn. |
 
 ### 8.2 Kısıtlar

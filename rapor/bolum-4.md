@@ -127,7 +127,7 @@ Beş desen gerçek bir ihtiyaç için kullanıldı; her birinin gerekçesi ve de
 
 **Problem.** Bir işin birden fazla modülde tepkisi var. Ders tamamlanınca ilerleme yüzdesi güncellenir ve sertifika koşulu kontrol edilir; kursa kayıt olunca eğitmene bildirim gider. Yayınlayan modül bu tepkileri doğrudan çağırsaydı `progress`, `certificate` ve `notification`'a bağımlı olur, modüller arası döngü oluşurdu.
 
-**Çözüm.** Olay tipleri yayınlayan modülün `domain` paketinde Java `record`'tur (10 olay: `EnrollmentCreated`, `LessonPublished`, `CourseApproved`, `CourseRejected`, `LessonCompleted`, `QuizCompleted`, `LessonOpened`, `CourseLessonsChanged`, `ContentFileDetached`, `CertificateIssued`). Service olayı `ApplicationEventPublisher` ile yayınlar. Dinleyiciler `listener` paketindedir ve `@TransactionalEventListener(phase = AFTER_COMMIT)` kullanır: olay yalnız işlem commit edilince teslim edilir, rollback olursa hiç teslim edilmez. Veritabanına yazan dinleyici kendi işlemini açar (`REQUIRES_NEW`); dinleyicideki bir hata yayınlayanın işini geri almaz.
+**Çözüm.** Olay tipleri yayınlayan modülün `domain` paketinde Java `record`'tur (10 olay: `EnrollmentCreated`, `LessonPublished`, `CourseApproved`, `CourseRejected`, `LessonCompleted`, `QuizCompleted`, `LessonOpened`, `CourseLessonsChanged`, `ContentFileDetached`, `CertificateIssued`). Service olayı `ApplicationEventPublisher` ile yayınlar. Dinleyiciler `listener` paketindedir ve `@TransactionalEventListener(phase = AFTER_COMMIT)` kullanır: olay yalnız işlem commit edilince teslim edilir, rollback olursa hiç teslim edilmez. Veritabanına yazan dinleyici kendi işlemini açar (`REQUIRES_NEW`); dinleyicideki bir hata yayınlayanın işini geri almaz. Aynı kayıt için eşzamanlı iki olayda tek sertifika oluşması için sertifika atomik eklenir (`ON CONFLICT DO NOTHING`, `CertificateRepository`, #129).
 
 ![Sınıf diyagramı — Observer](../docs/diagrams/class-observer.png)
 
@@ -252,7 +252,7 @@ Service katmanı `common/exception`'daki istisnalardan birini fırlatır: `BadRe
   - veritabanı kaydı başarısız olursa dosya da silinir;
   - kullanılan bir dosya silinmek istenirse silme önce veritabanına gönderilir, ret gelirse diske dokunulmaz (#201'de gerçek veritabanında bulunan hata).
 - **Sunum:** dosyalar yalnız backend üzerinden verilir. İçerik ucu her istekte kaydı ya da sahipliği sorar: kayıtlı kursiyer, kursun eğitmeni ve yönetici açar, diğerlerine 403.
-- **Ders içeriği token'ı:** tarayıcı `<video>` ve bağlantı isteklerine `Authorization` başlığı ekleyemediği için içerik adresi 5 dakika geçerli, kullanıcıya ve derse özel ayrı bir token taşır. Bu token yalnız o dersin içeriğini açar, API'de geçmez (`common/security/ContentTokens`). Ana JWT adreste taşınmaz.
+- **Ders içeriği token'ı:** tarayıcı `<video>` ve bağlantı isteklerine `Authorization` başlığı ekleyemediği için içerik adresi 5 dakika geçerli, kullanıcıya ve derse özel ayrı bir token taşır. Bu token yalnız o dersin içeriğini açar, API'de geçmez (`common/security/ContentTokens`). Ana JWT adreste taşınmaz. 160 MB'lık bir videoda ileri sarma çalıştı (istekler 206); süre dolunca oynatıcı yeni token alıp kaldığı saniyeden devam ediyor (#45, PR #260).
 
 **Tarayıcı tarafı.**
 - **XSS:** asıl koruma React'in kaçışlaması ve `dangerouslySetInnerHTML` yasağıdır (`react/no-danger` lint kuralı). Content-Security-Policy dış betiği ve başka sitelere istek atılmasını engelleyen ikinci katmandır.
@@ -270,20 +270,20 @@ Service katmanı `common/exception`'daki istisnalardan birini fırlatır: `BadRe
 
 Önemli her karar bir mimari karar kaydında (ADR) bağlam, karar, değerlendirilen alternatifler ve sonuçlarla yazıldı ([`docs/adr/`](../docs/adr/README.md)). Kabul edilmiş bir ADR'nin kararı sonradan değiştirilmez; karar değişirse yeni bir ADR yazılır, eskisi "Yerine geçildi" olur (ADR README › Değişmezlik). 12 ADR'nin hepsi "Kabul edildi" durumundadır.
 
-| ADR | Karar | Başlıca alternatif | Değerlendirme (22.11) |
+| No | Karar | Değerlendirilen alternatif | Sonuç (22.11) |
 |---|---|---|---|
-| 001 | Katmanlı modüler monolit, modül bazlı paketleme | Mikroservisler; katman bazlı paketleme | Tuttu. 10 modül ve izinli bağımlılıklar ArchUnit ile korunuyor; döngü çıkmadı, gerektiğinde arayüzle tersine çevrildi (4.3). |
-| 002 | JWT ile stateless kimlik doğrulama; rol her istekte veritabanından | Sunucu oturumu + çerez; harici kimlik sağlayıcı | Tuttu. Ayrı origin'deki frontend için CSRF ve çerez ayarı gerekmedi. Bedeli 4.8'deki sınırlar (localStorage, iptal yok). |
-| 003 | Flyway, zaman damgalı migration, `ddl-auto=validate` | Hibernate `update`; Liquibase | Tuttu. Zaman damgalı adlar paralel branch'lerde sıra numarası çakışmasını önlüyor; şema–entity uyuşmazlığı açılışta yakalanıyor. |
-| 004 | Dosyalar Docker volume'da, yalnız backend üzerinden yetkiyle | MinIO/S3; statik dosya sunucusu | Tuttu. Tek komutla demo korundu. Ek kararla (#202) tür tespiti için Tika yerine kendi `FileFormatDetector`'ımız kullanıldı. |
-| 005 | Ayrı Next.js frontend, REST, önce OpenAPI | Thymeleaf; GraphQL | Tuttu. Frontend ve backend sözleşmeye göre paralel ilerledi. Eksik: yol yol otomatik karşılaştırma (#66). |
-| 006 | DTO + MapStruct, eşlenmemiş alan derleme hatası | Elle mapper; ModelMapper | Tuttu. Sözleşmeye eklenip eşlenmeyen alan derlemede yakalanıyor. |
-| 007 | Nonce'suz CSP (`'unsafe-inline'`) | SRI; nonce | Ölçülerek seçildi: SRI uygulamayı çalıştırmadı, nonce `cacheComponents` ile uyumsuz. Kalan risk kayıtlı. |
-| 008 | Strategy ile puanlama | Serviste `switch`; mod bayrağı | Tuttu. Üç kural ayrı test ediliyor; yeni kural için gereken ek adımlar 4.6'da. |
-| 009 | Spring olayları, AFTER_COMMIT, senkron teslim | Doğrudan çağrı; mesaj kuyruğu; `@Async` | Tuttu. 10 olay, 3 dinleyen modül; rollback olan işin olayı teslim edilmiyor. Eşzamanlı iki olayda tek sertifika için ayrıca atomik ekleme (`ON CONFLICT DO NOTHING`) gerekti. |
-| 010 | State ile kurs durumu, `sealed` arayüz | Enum + `switch` | Tuttu. #25 ile yedinci işlem ("ders ekle") eklendi; değişiklik yalnız durum sınıflarında kaldı, test tablosu 28 birleşime çıktı. |
-| 011 | Factory Method ile içerik türleri | Tek sınıfta `switch`; Abstract Factory | Tuttu. Kapak görseli de aynı `FilePolicy` sözleşmesiyle tanımlandı. |
-| 012 | Derse özel, 5 dakikalık içerik token'ı | Blob adresi; ana JWT'yi adreste taşımak | Tuttu. 160 MB videoda ileri sarma çalıştı (206); süre dolunca oynatıcı yeni token alıp kaldığı saniyeden devam ediyor (#45). |
+| 001 | Katmanlı modüler monolit, modül bazlı paketleme | Mikroservisler | Tuttu |
+| 002 | JWT ile stateless kimlik doğrulama | Sunucu oturumu + oturum çerezi | Tuttu |
+| 003 | Flyway, zaman damgalı migration, `ddl-auto=validate` | Hibernate `ddl-auto=update` | Tuttu |
+| 004 | Dosyalar Docker volume'da, yalnız backend üzerinden | MinIO ya da Amazon S3 | Tuttu |
+| 005 | Ayrı Next.js frontend, REST, önce OpenAPI | Spring MVC + Thymeleaf | Tuttu |
+| 006 | DTO + MapStruct, eşlenmemiş alan derleme hatası | Elle yazılmış mapper | Tuttu |
+| 007 | Nonce'suz CSP (`'unsafe-inline'`) | Next.js SRI (`experimental.sri`) | Ölçülerek seçildi |
+| 008 | Strategy ile sınav puanlama | Serviste if/switch | Tuttu |
+| 009 | Spring olayları, AFTER_COMMIT, senkron teslim | Doğrudan servis çağrısı | Tuttu |
+| 010 | State ile kurs durumu, `sealed` arayüz | Enum + switch | Tuttu |
+| 011 | Factory Method ile içerik türleri | Tek sınıfta switch | Tuttu |
+| 012 | Derse özel, 5 dakikalık içerik token'ı | Blob adresi (`URL.createObjectURL`) | Tuttu |
 
 **Kalite kanıtı.**
 - **Test sayıları:** son ölçümde (23.11) 1194 test, 0 hata: 997 birim, 13 mimari, 184 entegrasyon (gerçek PostgreSQL 17, Testcontainers). Ayrıntı [`docs/test-report.md`](../docs/test-report.md)'de.

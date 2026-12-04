@@ -1,6 +1,6 @@
 # Test raporu (#99)
 
-> **TASLAK (23.11.2026; ilk sürüm 19.11).** Bug bash (#68) bulguları ve demo provası (#106) eklenince tamamlanacak. Test sayıları ve coverage aşağıdaki CI çalışmasından alınmıştır.
+> **Son sürüm (03.12.2026; ilk sürüm 19.11).** Bug bash (#68) ve demo provası (#106) sonuçları eklendi. Test sayıları ve coverage aşağıdaki CI çalışmasından alınmıştır.
 
 Test planına ([test-plan.md](test-plan.md)) göre gerçekleşen sonuçlar. FR → issue → test izlenebilirliği [traceability.md](traceability.md)'de.
 
@@ -126,4 +126,4 @@ Sonuç: 8 bulgu, 0 P1. Bulgular #68'e yorum olarak yazıldı; ayrı bug issue'su
 | 4. Servis katmanında satır coverage ≥ %70 | ✓ %98,2 (23.11) |
 | 5. ArchUnit ihlali yok, kurallar gevşetilmemiş | ✓ (13 mimari test; bileşen diyagramı da CI'da kodla karşılaştırılıyor, `ComponentDiagramTest`) |
 | 6. Bug bash'teki P1 hataların hepsi kapalı | ✓ P1 bulgu yok (8 bulgu: 3 P2, 3 P3, 2 not; #68) |
-| 7. Demo provasında senaryo 1–5 hatasız | 21.11'de temiz kurulumda beş senaryo ekranda yüründü (#70, Bertan); o gün eksik çıkan ekranlar aynı gün tamamlandı. ⟨Demo provası #106⟩ |
+| 7. Demo provasında senaryo 1–5 hatasız | 21.11'de temiz kurulumda beş senaryo ekranda yüründü (#70, Bertan); o gün eksik çıkan ekranlar aynı gün tamamlandı. ✓ Demo provasında beş senaryo sorunsuz çalıştı (#106). |

@@ -272,11 +272,13 @@ class Hazirlik:
     def appendix_md(self):
         if not self.ek:
             return ""
-        date = run(["git", "log", "-1", "--format=%cd", "--date=format:%d.%m.%Y", "--", "docs/screenshots"], cwd=ROOT).strip()
+        dates = run(["git", "log", "--format=%cd", "--date=format:%d.%m.%Y", "--", "docs/screenshots"], cwd=ROOT).split()
+        first, last = (dates[-1], dates[0]) if dates else ("", "")
+        date = f"{first} tarihinde" if first == last else f"{first} tarihinde (bazıları yeniden: {last})"
         parts = ["# EKLER", "", "## Ek A. Ekran görüntüleri", "",
-                 f"Görüntüler seed verisiyle {date} tarihinde çekildi (3.4.7). Her şekilde solda masaüstü (1280 px), sağda mobil "
-                 "(360 px) görünüm vardır; koyu tema örnekleri ayrı şekillerdedir. Uzun sayfaların yalnız ilk ekranı gösterilir; "
-                 f"tam boy görüntüler [`docs/screenshots/`]({REPO_URL}/tree/main/docs/screenshots) altındadır.", ""]
+                 f"Görüntüler seed verisiyle {date} çekildi (3.4.7). Şekillerde masaüstü (1280 px) görünüm, "
+                 "bazılarında sağda mobil (360 px) görünüm vardır. Uzun sayfaların yalnız ilk ekranı gösterilir; "
+                 f"diğer ekranlar, koyu tema ve tam boy görüntüler [`docs/screenshots/`]({REPO_URL}/tree/main/docs/screenshots) altındadır.", ""]
         crop = self.build / "kirp"
         crop.mkdir(exist_ok=True)
         for no, rol, ekran, label, desk, mob, dark in self.ek:
