@@ -217,22 +217,22 @@ Frontend http://localhost:3000, backend http://localhost:8080. Veritabanı boşs
 | `elif.sahin@miniudemy.dev` | Kursiyer | Python %50; giriş sınavından kaldı |
 | `deniz.arslan@miniudemy.dev` | Kursiyer | Python'a kayıtlı, hiç başlamadı |
 
-Ekranlar Ek A'da (Şekil A.1–A.15); aşağıda yalnız ekranda görünmeyen kurallar ve deneme önerileri var.
+Ekranlar Ek A'da (Şekil A.1–A.16); aşağıda yalnız ekranda görünmeyen kurallar ve deneme önerileri var.
 
 **Kursiyer olarak**
 
-1. Katalogda (`/`, Şekil A.1) kategori, seviye ve en az puana göre süzün (deneyin: "4 ve üzeri" → 5 kurs); yalnız yayımlanmış kurslar görünür. Kurs sayfasında (Şekil A.2) giriş yapmadıysanız "Kayıt ol" giriş sayfasına götürür; giriş yaptıysanız "Kursa kayıt ol", düğme "Derse başla"ya döner.
-2. "Kurslarım"da (Şekil A.5) "Kaldığın yerden devam et" son açılan derse götürür (deneyin: `can.demir@…` → "Fonksiyon Tanımlama").
-3. Ders sayfasında (Şekil A.6) "Tamamlandı olarak işaretle" ilerleme çubuklarını günceller. Kayıtsız hesap aynı adreste "Bu derse erişmek için kursa kaydolun." uyarısını görür.
-4. Sınavlar (Şekil A.7, A.8) ders listesinde bölümün altındadır. Kalınca "Tekrar dene", geçince "Kursa dön"; önceki denemeler "Deneme geçmişim"de (deneyin: `elif.sahin@…`).
-5. Zorunlu dersler ve sınavlar bitince sertifika kendiliğinden oluşur (Şekil A.9): "Kurslarım" → "Sertifikalarım" → "Yazdır" (deneyin: `ayse.yilmaz@…`). Herkes giriş yapmadan doğrulayabilir: `/verify/K7Q2-M9XA-4T` (Şekil A.3).
-6. Kurs sayfasında 1–5 puan ve yorum verilir (kurs başına bir kez). Üst menüdeki zil (Şekil A.4) okunmamış bildirimleri gösterir; bildirime tıklamak onu okundu yapar ve ilgili sayfaya götürür.
+1. Katalogda (`/`, Şekil A.1) kategori, seviye ve en az puana göre süzün (deneyin: "4 ve üzeri" → 5 kurs); yalnız yayımlanmış kurslar görünür. Kurs sayfasında (Şekil A.2) giriş yapmadıysanız "Kayıt ol" giriş sayfasına götürür (yeni hesap: `/register`, Şekil A.3); giriş yaptıysanız "Kursa kayıt ol", düğme "Derse başla"ya döner.
+2. "Kurslarım"da (Şekil A.6) "Kaldığın yerden devam et" son açılan derse götürür (deneyin: `can.demir@…` → "Fonksiyon Tanımlama").
+3. Ders sayfasında (Şekil A.7) "Tamamlandı olarak işaretle" ilerleme çubuklarını günceller. Kayıtsız hesap aynı adreste "Bu derse erişmek için kursa kaydolun." uyarısını görür.
+4. Sınavlar (Şekil A.8, A.9) ders listesinde bölümün altındadır. Kalınca "Tekrar dene", geçince "Kursa dön"; önceki denemeler "Deneme geçmişim"de (deneyin: `elif.sahin@…`).
+5. Zorunlu dersler ve sınavlar bitince sertifika kendiliğinden oluşur (Şekil A.10): "Kurslarım" → "Sertifikalarım" → "Yazdır" (deneyin: `ayse.yilmaz@…`). Herkes giriş yapmadan doğrulayabilir: `/verify/K7Q2-M9XA-4T` (Şekil A.4).
+6. Kurs sayfasında 1–5 puan ve yorum verilir (kurs başına bir kez). Üst menüdeki zil (Şekil A.5) okunmamış bildirimleri gösterir; bildirime tıklamak onu okundu yapar ve ilgili sayfaya götürür.
 
 **Eğitmen olarak** (`mehmet.kaya@…`)
 
-1. Eğitmen panelinde (Şekil A.10) reddedilen ya da yayından kaldırılan kursta gerekçe yazar. "Yeni kurs" Taslak oluşturur; kapak jpg/png/webp, en fazla 2 MB. İncelemedeki ve yayındaki kursun formu salt okunurdur.
-2. "Bölüm ve dersler"de (Şekil A.11) içerik sınırları: video mp4/webm ≤ 200 MB, PDF ve doküman ≤ 20 MB; yanlış tür 415, büyük dosya 413 mesajıyla dersin altında görünür.
-3. Taslak kurs "Onaya gönder"le incelemeye, yayındaki kurs gerekçeyle "Yayından kaldır"la kaldırılır. Soru bankası `/instructor/courses/{id}/questions`, bölüm sınavları `…/quizzes`; analitik Şekil A.12'de.
+1. Eğitmen panelinde (Şekil A.11) reddedilen ya da yayından kaldırılan kursta gerekçe yazar. "Yeni kurs" Taslak oluşturur; kapak jpg/png/webp, en fazla 2 MB. İncelemedeki ve yayındaki kursun formu salt okunurdur.
+2. "Bölüm ve dersler"de (Şekil A.12) içerik sınırları: video mp4/webm ≤ 200 MB, PDF ve doküman ≤ 20 MB; yanlış tür 415, büyük dosya 413 mesajıyla dersin altında görünür.
+3. Taslak kurs "Onaya gönder"le incelemeye, yayındaki kurs gerekçeyle "Yayından kaldır"la kaldırılır. Soru bankası `/instructor/courses/{id}/questions`, bölüm sınavları `…/quizzes`; analitik Şekil A.13'de.
 
 **Her hesap için**
 
@@ -240,9 +240,9 @@ Ekranlar Ek A'da (Şekil A.1–A.15); aşağıda yalnız ekranda görünmeyen ku
 
 **Yönetici olarak** (`admin@…`)
 
-1. Yönetici panelinden (Şekil A.13) "Kurs onayı": liste varsayılan olarak incelemedeki kursları gösterir (deneyin: "SQL ve Veritabanları"). İnceleme ekranında (Şekil A.14) içeriği olan derste "İçeriği aç" dersi yeni sekmede açar.
+1. Yönetici panelinden (Şekil A.14) "Kurs onayı": liste varsayılan olarak incelemedeki kursları gösterir (deneyin: "SQL ve Veritabanları"). İnceleme ekranında (Şekil A.15) içeriği olan derste "İçeriği aç" dersi yeni sekmede açar.
 2. Kurs "Onayla" ya da gerekçeyle (5–1000 karakter) "Reddet"; yayındaki kurs gerekçeyle "Yayından kaldır". Eğitmene bildirim yazılır.
-3. Yorum moderasyonunda gizlenen yorum kurs sayfasında görünmez ve ortalamaya katılmaz (deneyin: Ayşe'nin Python yorumu gizlenince ortalama 4,3 → 4,0). Şikâyetler "İncelendi" ya da "Reddet" ile sonuçlandırılır (seed'de Selin'in açık şikâyeti var). Kullanıcılar, kategoriler ve platform raporu (Şekil A.15) aynı menüde.
+3. Yorum moderasyonunda gizlenen yorum kurs sayfasında görünmez ve ortalamaya katılmaz (deneyin: Ayşe'nin Python yorumu gizlenince ortalama 4,3 → 4,0). Şikâyetler "İncelendi" ya da "Reddet" ile sonuçlandırılır (seed'de Selin'in açık şikâyeti var). Kullanıcılar, kategoriler ve platform raporu (Şekil A.16) aynı menüde.
 
 **Ekranı henüz olmayan işlem** (25.11.2026; API ile yapılır, adımlar [`docs/demo.md`](../docs/demo.md)'de): kullanıcının şikâyet oluşturması (`POST /api/complaints`; düğmesi yok). Seed'de bir açık şikâyet hazır olduğu için yönetici ekranı yine de gösterilebilir. Katalogdaki "Sıralama › En yüksek puan" seçeneği ekranda var ama uygulanmadı; en yeniye göre sıralar (#356, kapsam dışı; `openapi.yaml`'da not), demoda gösterilmez.
 

@@ -269,7 +269,7 @@ UI taslakları (#88) kapsam dışı bırakıldı; wireframe yerine **gerçek ekr
 |---|---|---|---|
 | Ziyaretçi | Katalog ve arama | `/` | [masaüstü](../docs/screenshots/katalog-masaustu.png) · [360 px](../docs/screenshots/katalog-mobil.png) |
 | Ziyaretçi | Kurs ayrıntısı | `/courses/[id]` | [masaüstü](../docs/screenshots/kurs-detay-masaustu.png) |
-| Ziyaretçi | Kayıt ol, giriş yap | `/register`, `/login` | – |
+| Ziyaretçi | Kayıt ol, giriş yap | `/register`, `/login` | kayıt: [masaüstü](../docs/screenshots/kayit-masaustu.png) |
 | Ziyaretçi | Parolamı unuttum, yeni parola | `/forgot-password`, `/reset-password` | – |
 | Ziyaretçi | Sertifika doğrulama (girişsiz) | `/verify/[code]` | [masaüstü](../docs/screenshots/sertifika-dogrulama-masaustu.png) |
 | Kayıtlı kullanıcı | Profilim (ad soyad, kısa biyografi) | `/profile` | – |
